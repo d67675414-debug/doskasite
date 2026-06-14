@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% set title = 'доска позора — главная' %}
+{% set emoji_density = 0.014 %}
+{% set back_url = url_for('landing') %}
+{% block content %}
+<section class="panel">
+  <h2>главная</h2>
+    <div class="grid-2x2">
+    <a class="neon-btn center-link" href="{{ url_for('board') }}" data-fade>доска</a>
+    <a class="neon-btn center-link" href="{{ url_for('submit_announcement') }}" data-fade>отправить обьявление</a>
+    <a class="neon-btn center-link" href="{{ url_for('support') }}" data-fade>потдержка</a>
+    <a class="neon-btn center-link" href="{{ url_for('complaint') }}" data-fade>жалоба</a>
+  </div>
+  {% if is_mod %}
+  <div class="spacer"></div>
+  <div class="grid-1x3">
+    <a class="neon-btn center-link" href="{{ url_for('moderator') }}" data-fade>обьявления</a>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

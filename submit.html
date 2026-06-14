@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% set title = 'доска позора — отправить обьявление' %}
+{% set emoji_density = 0.01 %}
+{% set back_url = url_for('app_home') %}
+{% block content %}
+<section class="panel">
+  <h2>отправить обьявление</h2>
+  <p>форма для фото и текста. после отправки объявление попадает в проверку.</p>
+  <form method="post" enctype="multipart/form-data" class="panel form-panel" style="margin-top:1rem">
+    <div class="form-grid">
+      <label>заголовок<input type="text" name="title" placeholder="например: новое объявление"></label>
+      <label>фото<input type="file" name="image" accept="image/*"></label>
+      <label class="full">текст объявления<textarea name="body" placeholder="опиши объявление здесь"></textarea></label>
+    </div>
+    <div class="spacer"></div>
+    <button class="neon-btn" type="submit">отправить</button>
+  </form>
+</section>
+{% endblock %}

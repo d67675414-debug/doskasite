@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% set title = 'доска позора — обьявления' %}
+{% set emoji_density = 0.007 %}
+{% set back_url = url_for('app_home') %}
+{% block content %}
+<section class="panel">
+  <h2>обьявления</h2>
+  <p>очередь модерации. можно исправить, отказать или отправить на доску.</p>
+  {% if not pending %}
+    <div class="panel empty-state" style="margin-top:1rem"><h3>очередь пуста</h3><p>сейчас нет новых объявлений.</p></div>
+  {% else %}
+    <div class="moderation-list">
+      {% for item in pending %}
+        <article class="post-card">
+          <div class="post-head">
+            <h3 class="post-title">{{ item['title'] }}</h3>
+            <div class="post-time">{{ item['created_at'] }}</div>
+          </div>
+          {% if item['image_path'] %}
+            <img class="post-img" src="{{ url_for('uploaded_file', filename=item['image_path']) }}" alt="image">
+          {% endif %}
+          <div class="post-body">{{ item['body'] }}</div>
+
+          <form method="post" action="{{ url_for('moderator_edit', post_id=item['id']) }}" enctype="multipart/form-data" class="panel form-panel" style="margin-top:1rem">
+            <div class="form-grid">
+              <label>исправить заголовок<input type="text" name="title" value="{{ item['title'] }}"></label>
+              <label>новая картинка, если нужна<input type="file" name="image" accept="image/*"></label>
+              <label class="full">исправить текст<textarea name="body">{{ item['body'] }}</textarea></label>
+            </div>
+            <div class="mod-actions"><button class="action-btn edit" type="submit">исправить</button></div>
+          </form>
+
+          <div class="mod-actions">
+            <form method="post" action="{{ url_for('moderator_send', post_id=item['id']) }}"><button class="action-btn good" type="submit">отправить на доску</button></form>
+            <form method="post" action="{{ url_for('moderator_reject', post_id=item['id']) }}"><button class="action-btn bad" type="submit">отказать</button></form>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

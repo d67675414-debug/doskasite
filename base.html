@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body data-emoji-density="{{ emoji_density|default(0.012) }}" class="page-enter {% if hide_chrome %}landing-mode{% endif %}">
+  <div class="sky" id="sky"></div>
+
+  {% if not hide_chrome %}
+  <button class="secret-btn" type="button" id="secretOpen" title="секретный вход">🔒</button>
+
+  <div class="modal-backdrop" id="secretModal" aria-hidden="true">
+    <div class="modal">
+      <h3>секретный вход</h3>
+      <p class="muted" style="margin-top:0">введи пароль для модератора</p>
+      <input type="text" id="secretInput" placeholder="пароль">
+      <div class="modal-actions">
+        <button class="ghost-btn" type="button" id="secretClose">отмена</button>
+        <button class="neon-btn" type="button" id="secretSubmit" style="min-width:auto;padding:.8rem 1rem">войти</button>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  <div class="wrap">
+    {% if hide_chrome %}
+      <header class="landing-top">
+        <h1 class="site-title site-title-landing">доска позора</h1>
+      </header>
+    {% else %}
+      <header class="topbar">
+        <div class="topbar-inner">
+          <div class="topbar-left">
+            <a href="{{ back_url|default(url_for('landing')) }}" class="back-btn" data-fade>назад</a>
+            <h1 class="site-title">доска позора</h1>
+          </div>
+
+          <nav class="nav">
+            <a href="{{ url_for('app_home') }}" data-fade>главная</a>
+            <a href="{{ url_for('board') }}" data-fade>доска</a>
+            <a href="{{ url_for('submit_announcement') }}" data-fade>отправить обьявление</a>
+            <a href="{{ url_for('support') }}" data-fade>потдержка</a>
+            <a href="{{ url_for('complaint') }}" data-fade>жалоба</a>
+            {% if is_mod %}
+              <a href="{{ url_for('moderator') }}" data-fade>обьявления</a>
+            {% endif %}
+          </nav>
+        </div>
+      </header>
+    {% endif %}
+
+    <main class="main">
+      {% with messages = get_flashed_messages() %}
+        {% if messages %}
+          <div class="flash-area">
+            {% for message in messages %}
+              <div class="flash">{{ message }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% set title = 'доска позора' %}
+{% set emoji_density = 0.04 %}
+{% set hide_chrome = True %}
+{% block content %}
+<section class="hero">
+  <div class="hero-card">
+    <div class="hero-content">
+      <button class="neon-btn landing-enter" type="button" id="enterBtn">войти</button>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block extra_scripts %}
+<script>
+  document.getElementById('enterBtn')?.addEventListener('click', () => {
+    document.body.classList.remove('page-enter');
+    document.body.classList.add('fade-out');
+    setTimeout(() => { window.location.href = '{{ url_for('app_home') }}'; }, 260);
+  });
+</script>
+{% endblock %}

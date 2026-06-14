@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% set title = 'доска позора — доска' %}
+{% set emoji_density = 0.01 %}
+{% set back_url = url_for('app_home') %}
+{% block content %}
+<section class="panel">
+  <h2>доска</h2>
+  <p>здесь потом будут фото и тексты. реакции уже готовы и работают.</p>
+
+  {% if not posts %}
+    <div class="panel empty-state" style="margin-top:1rem">
+      <h3>постов пока нет</h3>
+      <p>после проверки модератором публикации появятся здесь.</p>
+    </div>
+  {% else %}
+    <div class="board-grid">
+      {% for post in posts %}
+        <article class="post-card">
+          <div class="post-head">
+            <h3 class="post-title">{{ post['title'] }}</h3>
+            <div class="post-time">{{ post['created_at'] }}</div>
+          </div>
+          {% if post['image_path'] %}
+            <img class="post-img" src="{{ url_for('uploaded_file', filename=post['image_path']) }}" alt="image">
+          {% endif %}
+          <div class="post-body">{{ post['body'] }}</div>
+          <div class="reaction-bar">
+            {% set active = user_reactions.get(post['id']) %}
+            <form method="post" action="{{ url_for('react', post_id=post['id'], reaction='clown') }}"><button class="reaction-btn {{ 'active' if active == 'clown' else '' }}" type="submit">🤡 клоун <span>{{ counts[post['id']]['clown'] }}</span></button></form>
+            <form method="post" action="{{ url_for('react', post_id=post['id'], reaction='poop') }}"><button class="reaction-btn {{ 'active' if active == 'poop' else '' }}" type="submit">💩 какашки <span>{{ counts[post['id']]['poop'] }}</span></button></form>
+            <form method="post" action="{{ url_for('react', post_id=post['id'], reaction='like') }}"><button class="reaction-btn {{ 'active' if active == 'like' else '' }}" type="submit">👍 лайк <span>{{ counts[post['id']]['like'] }}</span></button></form>
+            <form method="post" action="{{ url_for('react', post_id=post['id'], reaction='dislike') }}"><button class="reaction-btn {{ 'active' if active == 'dislike' else '' }}" type="submit">👎 дизлайк <span>{{ counts[post['id']]['dislike'] }}</span></button></form>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% endif %}
+</section>
+{% endblock %}
